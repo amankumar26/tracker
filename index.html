@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>January Job Prep — Study Tracker</title>
+<style>
+:root{
+  --bg:#09090b;
+  --bg-elevated:#111114;
+  --card:#161619;
+  --card-2:#1e1e22;
+  --card-3:#27272c;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.14);
+  --text:#ffffff;
+  --muted:#a1a1aa;
+  --dim:#71717a;
+  --emerald:#facc15;
+  --emerald-bright:#fde047;
+  --emerald-soft:rgba(250,204,21,0.16);
+  --amber:#facc15;
+  --amber-soft:rgba(250,204,21,0.15);
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,0.16);
+  --radius:28px;
+  --radius-md:18px;
+  --radius-sm:14px;
+  --clay-card:0 18px 38px rgba(0,0,0,0.58), inset 2px 2px 6px rgba(255,255,255,0.08), inset -5px -6px 14px rgba(0,0,0,0.58);
+  --clay-sub:0 8px 18px rgba(0,0,0,0.42), inset 2px 2px 5px rgba(255,255,255,0.07), inset -3px -4px 8px rgba(0,0,0,0.5);
+  --clay-btn:0 8px 18px rgba(0,0,0,0.46), inset 2px 2px 5px rgba(255,255,255,0.13), inset -3px -4px 9px rgba(0,0,0,0.48);
+  --clay-inset:inset 3px 4px 9px rgba(0,0,0,0.62), inset -2px -2px 5px rgba(255,255,255,0.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;min-height:100vh;touch-action:pan-y;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+button{cursor:pointer;border:0;background:none}
+
+/* Atmospheric header backdrop (Yellow / Black) */
+.backdrop-hero{
+  position:fixed;inset:0 0 auto 0;height:290px;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 15%, rgba(250,204,21,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 20% 25%, rgba(255,255,255,0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #241f0b 0%, #14120a 48%, #09090b 100%);
+  overflow:hidden;
+}
+.backdrop-hero svg{position:absolute;bottom:16px;left:0;width:100%;height:150px;opacity:0.32}
+.backdrop-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(9,9,11,0.15) 0%, rgba(9,9,11,0.5) 60%, #09090b 100%);
+}
+
+/* App Shell */
+.app-shell{
+  position:relative;z-index:1;
+  max-width:540px;margin:0 auto;
+  padding:14px 14px 104px;
+}
+@media(min-width:900px){
+  .app-shell{max-width:920px;padding:20px 24px 110px}
+}
+
+/* Top Bar */
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 2px 14px;
+}
+.icon-circle{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(145deg,#242429,#141417);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:var(--clay-btn);
+  display:grid;place-items:center;color:var(--text);
+  position:relative;transition:transform .15s, background .15s;
+}
+.icon-circle:hover{background:linear-gradient(145deg,#2c2c32,#19191d)}
+.icon-circle:active{transform:scale(0.93)}
+.notif-dot{
+  position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;
+  background:#ffffff;border:1.5px solid #141417;
+}
+.notif-dot.connected{background:var(--amber)}
+
+.top-right{display:flex;align-items:center;gap:8px}
+.sync-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:999px;
+  background:linear-gradient(145deg,#242429,#141417);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);box-shadow:var(--clay-btn);
+  font-size:12px;color:var(--muted);
+}
+.sync-chip .dot{width:7px;height:7px;border-radius:50%;background:#ffffff}
+.sync-chip.connected .dot{background:var(--amber)}
+
+.page-title-wrap{padding:6px 4px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.page-title{margin:0;font-size:32px;font-weight:700;letter-spacing:-0.8px;line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,0.45)}
+.page-subtitle{font-size:12px;color:rgba(242,246,243,0.72);margin-top:4px}
+
+/* Views */
+.view{display:none;animation:fadeUp .2s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cards (Claymorphic Black) */
+.card{
+  background:linear-gradient(145deg,#1d1d22 0%, #121215 100%);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:var(--clay-card);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-title{font-size:16px;font-weight:650;margin:0;letter-spacing:-0.2px}
+.card-meta{font-size:12px;color:var(--muted)}
+
+/* Desktop 2-col helper */
+@media(min-width:900px){
+  .desktop-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+}
+
+/* Home Hero Card */
+.hero-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.user-label{font-size:15px;font-weight:600;color:var(--text)}
+.hero-stat-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big-fraction{display:flex;align-items:baseline;gap:6px;line-height:1}
+.big-fraction .num{font-size:48px;font-weight:750;letter-spacing:-2px}
+.big-fraction .den{font-size:16px;color:var(--muted);font-weight:500}
+.big-fraction .unit{font-size:14px;color:var(--muted);margin-left:2px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(145deg,#26262c,#18181b);
+  border:1px solid rgba(255,255,255,0.09);box-shadow:var(--clay-sub);
+  padding:7px 12px;border-radius:999px;font-size:12px;color:var(--text);font-weight:500;
+}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+
+/* 31-day mini strip */
+.day-strip{
+  display:grid;grid-template-columns:repeat(31,1fr);gap:3px;
+  margin:16px 0 18px;
+}
+.day-pip{
+  height:14px;border-radius:5px;background:#242429;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,0.07), inset -1px -2px 3px rgba(0,0,0,0.55);
+  border:1px solid transparent;padding:0;transition:transform .12s, background .15s;
+}
+.day-pip:hover{transform:scaleY(1.25)}
+.day-pip.partial{background:#524414}
+.day-pip.done{background:linear-gradient(145deg,#fde047,#eab308);box-shadow:inset 1px 1px 2px rgba(255,255,255,0.45), inset -1px -2px 3px rgba(161,98,7,0.5)}
+.day-pip.today{border:1.5px solid #ffffff;background:rgba(255,255,255,0.18)}
+.day-pip.done.today{background:var(--amber);border-color:#ffffff}
+
+/* Today block inside Hero Card */
+.today-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.today-head h3{margin:0;font-size:18px;font-weight:650}
+.today-head .date-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.today-count{display:flex;align-items:baseline;gap:4px}
+.today-count strong{font-size:26px;font-weight:750}
+.today-count span{font-size:13px;color:var(--muted)}
+
+.goal-label{font-size:13px;font-weight:600;margin-bottom:7px}
+.amber-track{height:10px;border-radius:999px;background:#111114;box-shadow:var(--clay-inset);padding:1.5px;overflow:hidden}
+.amber-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#eab308,#fde047);box-shadow:inset 1px 1px 3px rgba(255,255,255,0.45), 0 2px 8px rgba(250,204,21,0.35);transition:width .3s ease}
+.goal-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:6px;margin-bottom:16px}
+.goal-foot .now{color:var(--amber);font-weight:600}
+.goal-foot .ratio{color:var(--muted)}
+
+/* Subject Matrix Table (Claymorphic recessed tray) */
+.matrix-wrap{
+  background:#111114;border:1px solid rgba(255,255,255,0.06);border-radius:20px;
+  box-shadow:var(--clay-inset);
+  overflow:hidden;margin-bottom:16px;
+}
+.matrix-head, .matrix-row{
+  display:grid;grid-template-columns:44px 1fr 64px 54px 24px;
+  align-items:center;gap:6px;padding:10px 12px;
+}
+.matrix-head{
+  font-size:11px;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--line);padding-top:11px;padding-bottom:9px;
+}
+.matrix-head span:nth-child(3), .matrix-head span:nth-child(4),
+.matrix-row .cell-num{text-align:center}
+.matrix-row{
+  border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;
+}
+.matrix-row:last-child{border-bottom:0}
+.matrix-row:hover{background:rgba(255,255,255,0.03)}
+.subj-badge{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:13px;font-weight:750;color:#fff;flex-shrink:0;
+  box-shadow:0 6px 12px rgba(0,0,0,0.4), inset 2px 2px 4px rgba(255,255,255,0.28), inset -2px -3px 6px rgba(0,0,0,0.38);
+}
+.subj-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subj-task{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell-num{font-size:13px;color:var(--muted);font-weight:500}
+.cell-num.done{color:var(--emerald-bright);font-weight:700}
+.cell-num.partial{color:var(--amber);font-weight:650}
+.chev{color:var(--dim);display:grid;place-items:center}
+
+/* Pill action button (Claymorphic) */
+.pill-action{
+  width:100%;padding:14px 18px;border-radius:18px;
+  background:linear-gradient(145deg,#2a2a30,#1c1c21);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:var(--clay-btn);
+  color:#ffffff;font-size:14px;font-weight:650;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .14s, filter .15s;
+}
+.pill-action:hover{filter:brightness(1.08)}
+.pill-action:active{transform:scale(0.97)}
+.pill-action.emerald{
+  background:linear-gradient(145deg,#fde047,#eab308);
+  border-color:rgba(255,255,255,0.35);color:#09090b;
+  box-shadow:0 10px 24px rgba(250,204,21,0.28), inset 2px 2px 6px rgba(255,255,255,0.48), inset -4px -5px 10px rgba(161,98,7,0.5);
+}
+.pill-action.emerald:hover{filter:brightness(1.05)}
+
+/* This Week Card (Claymorphic) */
+.week-inner{
+  background:linear-gradient(145deg,#202025,#151518);
+  border:1px solid rgba(255,255,255,0.07);border-radius:22px;padding:16px;
+  box-shadow:var(--clay-sub);
+}
+.week-range{font-size:12px;color:var(--muted);margin-bottom:4px}
+.week-big{display:flex;align-items:baseline;gap:6px;margin-bottom:16px}
+.week-big strong{font-size:32px;font-weight:750;line-height:1}
+.week-big span{font-size:13px;color:var(--muted)}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day-col{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.pill-bar{
+  width:100%;max-width:44px;height:112px;border-radius:999px;
+  background:linear-gradient(145deg,#2c2c33,#1e1e23);
+  box-shadow:0 8px 14px rgba(0,0,0,0.48), inset 2px 2px 5px rgba(255,255,255,0.08), inset -3px -4px 8px rgba(0,0,0,0.55);
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:8px;transition:transform .15s, background .2s;
+}
+.day-col:hover .pill-bar{transform:translateY(-2px)}
+.pill-bar.done{
+  background:linear-gradient(160deg,#fde047 0%, #eab308 100%);
+  box-shadow:0 10px 22px rgba(250,204,21,0.28), inset 2px 2px 6px rgba(255,255,255,0.45), inset -3px -5px 9px rgba(161,98,7,0.5);
+}
+.pill-bar.partial{
+  background:linear-gradient(160deg,#594a16 0%, #382e0d 100%);
+  box-shadow:0 8px 16px rgba(0,0,0,0.45), inset 2px 2px 5px rgba(255,255,255,0.16), inset -3px -4px 8px rgba(0,0,0,0.5);
+}
+.pill-check{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(9,9,11,0.22);display:grid;place-items:center;
+  color:#09090b;font-size:12px;font-weight:800;opacity:0;
+}
+.pill-bar.partial .pill-check{color:#ffffff;background:rgba(255,255,255,0.2)}
+.pill-bar.done .pill-check, .pill-bar.partial .pill-check{opacity:1}
+.day-letter{font-size:12px;color:var(--muted);font-weight:500}
+.day-letter.today{color:var(--amber);font-weight:750}
+
+/* Leaderboard-style 4-Week Roadmap Card (Claymorphic) */
+.roadmap-list{display:grid;gap:10px}
+.roadmap-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:18px;
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);
+  box-shadow:var(--clay-sub);
+  transition:transform .14s;
+}
+.roadmap-row:active{transform:scale(0.98)}
+.roadmap-row.active-week{
+  background:linear-gradient(145deg,#fde047,#eab308);
+  border-color:rgba(255,255,255,0.38);
+  box-shadow:0 12px 28px rgba(250,204,21,0.28), inset 2px 2px 6px rgba(255,255,255,0.48), inset -4px -5px 10px rgba(161,98,7,0.5);
+  padding:16px;color:#09090b;
+}
+.roadmap-left{display:flex;align-items:center;gap:14px;min-width:0}
+.wk-rank{font-size:13px;font-weight:700;color:var(--muted);width:36px;flex-shrink:0}
+.roadmap-row.active-week .wk-rank{font-size:22px;color:#09090b;width:auto}
+.wk-title{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roadmap-row.active-week .wk-sub{color:rgba(9,9,11,0.75);font-weight:500}
+.wk-score{font-size:13px;color:var(--muted);font-weight:600;flex-shrink:0}
+.roadmap-row.active-week .wk-score{color:#09090b;font-weight:700}
+
+/* Achievements / Stats mini grid */
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mini-stat-box{
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:15px;
+  box-shadow:var(--clay-sub);
+}
+.mini-stat-box .lbl{font-size:12px;color:var(--muted)}
+.mini-stat-box .val{font-size:24px;font-weight:750;margin-top:4px;letter-spacing:-0.5px}
+.mini-stat-box .sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Collapsible toggle */
+.collapse-btn{color:var(--muted);padding:4px;display:grid;place-items:center;transition:transform .2s}
+.collapse-btn.collapsed{transform:rotate(-90deg)}
+.collapsible.hidden{display:none}
+
+/* Forms & Inputs (Claymorphic recessed) */
+.field,select,textarea{
+  width:100%;background:#111114;border:1px solid rgba(255,255,255,0.08);
+  box-shadow:var(--clay-inset);
+  border-radius:15px;color:var(--text);padding:11px 14px;outline:none;
+  transition:border-color .15s;
+}
+.field:focus,select:focus,textarea:focus{border-color:var(--amber)}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* Planner tasks */
+.task-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 15px;border-radius:18px;
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);box-shadow:var(--clay-sub);
+  margin-bottom:10px;
+}
+.task-item-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.task-item h4{margin:0;font-size:14px;font-weight:650}
+.task-item p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.task-item select{width:132px;flex-shrink:0;padding:8px 10px;font-size:12px;border-radius:10px}
+@media(max-width:460px){
+  .task-item{flex-direction:column;align-items:stretch}
+  .task-item select{width:100%}
+}
+
+.hours-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 14px}
+@media(max-width:600px){.hours-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Calendar Grid */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal-wk{text-align:center;font-size:11px;color:var(--muted);padding:4px 0;font-weight:600}
+.cal-cell{
+  min-height:68px;border-radius:16px;
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);box-shadow:var(--clay-sub);
+  padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  transition:transform .12s, border-color .15s;
+}
+.cal-cell:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.cal-cell:active{transform:scale(0.95)}
+.cal-cell.done{
+  background:linear-gradient(145deg,#fde047,#eab308);
+  border-color:rgba(255,255,255,0.35);color:#09090b;
+  box-shadow:0 8px 18px rgba(250,204,21,0.26), inset 2px 2px 5px rgba(255,255,255,0.45), inset -3px -4px 7px rgba(161,98,7,0.45);
+}
+.cal-cell.partial{background:rgba(250,204,21,0.14);border-color:rgba(250,204,21,0.4)}
+.cal-cell.selected{border:2px solid #ffffff}
+.cal-cell .dnum{font-size:14px;font-weight:750}
+.cal-cell small{font-size:10px;color:var(--muted)}
+.cal-cell.done small{color:#09090b;font-weight:700}
+
+/* DSA Row */
+.dsa-item{
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);border-radius:18px;
+  box-shadow:var(--clay-sub);
+  padding:14px 15px;margin-bottom:10px;display:grid;gap:9px;
+}
+.dsa-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dsa-top strong{font-size:14px}
+.dsa-top select{width:136px;padding:7px 10px;font-size:12px;border-radius:10px;flex-shrink:0}
+
+/* Segmented control for Review view */
+.seg-control{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:#111114;border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:6px;
+  box-shadow:var(--clay-inset);
+  margin-bottom:16px;
+}
+.seg-btn{
+  padding:10px;border-radius:14px;font-size:13px;font-weight:600;color:var(--muted);
+  transition:background .15s, color .15s, transform .12s;
+}
+.seg-btn.active{
+  background:linear-gradient(145deg,#fde047,#eab308);
+  box-shadow:0 6px 14px rgba(250,204,21,0.25), inset 1.5px 1.5px 4px rgba(255,255,255,0.45);
+  color:#09090b;font-weight:700;
+}
+
+/* Tag */
+.tag{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
+  font-size:11px;font-weight:600;background:var(--card-3);color:var(--muted);
+}
+.tag.emerald{background:var(--amber-soft);color:var(--amber)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+
+/* Bottom Navigation Bar (Yellow / Black / White Claymorphic) */
+.bottom-nav-wrap{
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, transparent 0%, rgba(9,9,11,0.92) 30%, #09090b 100%);
+  pointer-events:none;
+}
+.bottom-nav{
+  pointer-events:auto;
+  max-width:520px;margin:0 auto;
+  background:linear-gradient(145deg,rgba(32,32,38,0.96),rgba(18,18,22,0.96));backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:30px;
+  padding:6px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.72), inset 2px 2px 6px rgba(255,255,255,0.09), inset -4px -5px 12px rgba(0,0,0,0.58);
+}
+.nav-tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:8px 4px;border-radius:24px;color:var(--muted);font-size:11px;font-weight:550;
+  position:relative;transition:background .18s, color .18s, transform .12s;
+}
+.nav-tab.active{
+  background:linear-gradient(145deg,#fde047,#eab308);
+  box-shadow:0 6px 14px rgba(250,204,21,0.28), inset 1.5px 1.5px 4px rgba(255,255,255,0.45);
+  color:#09090b;font-weight:700;
+}
+.nav-tab svg{width:20px;height:20px}
+.nav-dot{position:absolute;top:7px;right:24%;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.nav-tab.active .nav-dot{background:#09090b}
+
+/* Bottom Sheet Modal (Screenshot 1) */
+.sheet-backdrop{
+  display:none;position:fixed;inset:0;z-index:40;
+  background:rgba(4,8,5,0.74);backdrop-filter:blur(4px);
+  align-items:flex-end;justify-content:center;
+}
+.sheet-backdrop.open{display:flex}
+.bottom-sheet{
+  width:100%;max-width:540px;max-height:86vh;overflow-y:auto;
+  background:linear-gradient(145deg,#1d1d22,#111114);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:30px 30px 0 0;padding:22px 18px 28px;
+  box-shadow:0 -16px 44px rgba(0,0,0,0.75), inset 2px 2px 6px rgba(255,255,255,0.08);
+  animation:sheetUp .22s ease;
+}
+@media(min-width:600px){
+  .sheet-backdrop{align-items:center;padding:20px}
+  .bottom-sheet{border-radius:28px}
+}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sheet-head h3{margin:0;font-size:21px;font-weight:700}
+.sheet-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.close-x{
+  width:38px;height:38px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(145deg,#3a2021,#251415);color:var(--red);
+  box-shadow:0 6px 14px rgba(0,0,0,0.4), inset 1.5px 1.5px 4px rgba(255,255,255,0.12), inset -2px -3px 6px rgba(0,0,0,0.45);
+  display:grid;place-items:center;font-size:16px;font-weight:700;
+}
+.sheet-list{display:grid;gap:10px}
+.sheet-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 15px;border-radius:18px;
+  background:linear-gradient(145deg,#222227,#16161a);
+  border:1px solid rgba(255,255,255,0.07);box-shadow:var(--clay-sub);
+  text-align:left;width:100%;transition:transform .14s, filter .15s;
+}
+.sheet-row:hover{filter:brightness(1.07)}
+.sheet-row:active{transform:scale(0.98)}
+.sheet-row-left{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
+.sheet-row-title{font-size:15px;font-weight:650;color:var(--text)}
+.sheet-row-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-row-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.extra-tag{font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.4px;text-transform:uppercase}
+
+/* Side Drawer / Menu */
+.drawer-backdrop{
+  display:none;position:fixed;inset:0;z-index:45;
+  background:rgba(4,8,5,0.72);backdrop-filter:blur(4px);
+}
+.drawer-backdrop.open{display:flex}
+.drawer{
+  width:290px;max-width:84vw;height:100%;background:#121713;
+  border-right:1px solid var(--line-strong);padding:22px 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.drawer-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;
+  color:var(--text);font-size:14px;font-weight:550;text-align:left;
+}
+.drawer-item:hover{background:var(--card-2)}
+
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+.note-banner{
+  background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.28);
+  border-radius:16px;padding:12px 14px;font-size:12px;color:#fef08a;margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Atmospheric Header -->
+<div class="backdrop-hero" aria-hidden="true">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,200 L0,120 Q160,70 330,115 T700,95 T1050,70 L1200,105 L1200,200 Z" fill="#2b240c"/>
+    <path d="M0,200 L0,145 Q240,105 480,140 T920,120 L1200,135 L1200,200 Z" fill="#181509"/>
+  </svg>
+  <div class="backdrop-fade"></div>
+</div>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <button class="icon-circle" id="menuBtn" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <div class="top-right">
+      <button class="sync-chip" id="syncChip"><span class="dot"></span><span id="syncStatus">Local only</span></button>
+      <button class="icon-circle" id="settingsBtn" aria-label="Google Sheets setup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot" id="notifDot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Title -->
+  <div class="page-title-wrap">
+    <div>
+      <h1 class="page-title" id="pageTitle">Home</h1>
+      <div class="page-subtitle" id="pageSubtitle">January 2027 · Java + DSA + Frontend + Resume</div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: HOME (DASHBOARD) -->
+  <section class="view active" id="dashboard">
+    <div class="desktop-grid">
+      <div>
+        <!-- Main Hero Card (Screenshot 3 style) -->
+        <div class="card">
+          <div class="hero-card-top">
+            <span class="user-label">January 2027 · Job Prep</span>
+            <button class="icon-circle" style="width:34px;height:34px" id="openCalendarQuick" title="Open calendar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </button>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="big-fraction">
+              <span class="num" id="daysDoneNum">0</span>
+              <span class="den">/ 31</span>
+              <span class="unit">days in January</span>
+            </div>
+            <div class="status-pill"><span class="dot"></span><span id="monthPct">0% of prep done</span></div>
+          </div>
+
+          <!-- 31-day mini progress strip -->
+          <div class="day-strip" id="dayStrip" title="Tap any day to open planner"></div>
+
+          <!-- Today section -->
+          <div class="today-head">
+            <div>
+              <h3 id="dashDate">Today</h3>
+              <div class="date-sub" id="dashDateSub">Fri 1 Jan</div>
+            </div>
+            <div class="today-count"><strong id="todayDoneNum">0</strong><span>/ 5 done</span></div>
+          </div>
+
+          <div class="goal-label">Daily Goal</div>
+          <div class="amber-track"><div class="amber-fill" id="todayBar" style="width:0%"></div></div>
+          <div class="goal-foot">
+            <span class="now" id="todayHoursLabel">0h logged</span>
+            <span class="ratio" id="todayRatioLabel">0/5 blocks</span>
+          </div>
+
+          <!-- Subject Matrix Table -->
+          <div class="matrix-wrap">
+            <div class="matrix-head">
+              <span></span>
+              <span>Subject</span>
+              <span>Status</span>
+              <span>Hours</span>
+              <span></span>
+            </div>
+            <div id="todayTasks"></div>
+          </div>
+
+          <button class="pill-action" id="openManualBtn">
+            <span>+ Log study manually</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <!-- This Week Card (Screenshot 2 style) -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">This week</h3>
+            <button class="collapse-btn" data-collapse="weekBody" aria-label="Toggle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="collapsible" id="weekBody">
+            <div class="week-inner">
+              <div class="week-range" id="weekRangeText">1 Jan – 7 Jan</div>
+              <div class="week-big"><strong id="weekDoneNum">0</strong><span>/ 7 days logged</span></div>
+              <div class="week-bars" id="weekBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Week Roadmap Card (Leaderboard style from Screenshot 2) -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">4-Week Roadmap</h3>
+            <span class="card-meta">January 2027</span>
+          </div>
+          <div class="roadmap-list" id="weekList"></div>
+        </div>
+
+        <!-- Achievements & Stats Card -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Achievements</h3>
+            <button class="collapse-btn" data-collapse="achBody" aria-label="Toggle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="collapsible" id="achBody">
+            <div class="mini-stats">
+              <div class="mini-stat-box">
+                <div class="lbl">Current streak</div>
+                <div class="val" id="streak">0 days</div>
+                <div class="sub">Consecutive active days</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="lbl">Study logged</div>
+                <div class="val" id="hoursTotal">0h</div>
+                <div class="sub">Total hours in Jan</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="lbl">DSA solved</div>
+                <div class="val" id="dsaDone">0 / 32</div>
+                <div class="sub">Curated Jan problems</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="lbl">Interview notes</div>
+                <div class="val" id="ivDashCount">0</div>
+                <div class="sub">Questions practised</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: DAILY PLANNER -->
+  <section class="view" id="daily">
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:14px">
+        <div>
+          <div class="card-meta" id="dayWeek">WEEK 1 · JANUARY 2027</div>
+          <h3 class="card-title" id="dayTitle" style="font-size:19px;margin-top:2px">Friday, January 1</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="tag emerald" id="dayCompletion">0% complete</span>
+          <input type="date" class="field" style="width:auto;padding:8px 10px;font-size:12px" id="datePicker" min="2027-01-01" max="2027-01-31">
+        </div>
+      </div>
+
+      <div id="dayTasks"></div>
+
+      <div class="card-head" style="margin-top:16px;margin-bottom:8px">
+        <h3 class="card-title">Actual study time</h3>
+        <span class="card-meta">Hours spent</span>
+      </div>
+      <div class="hours-grid">
+        <div><label>Java</label><input class="field" type="number" min="0" step=".25" id="hJava" placeholder="1.0"></div>
+        <div><label>DSA</label><input class="field" type="number" min="0" step=".25" id="hDsa" placeholder="1.0"></div>
+        <div><label>Frontend</label><input class="field" type="number" min="0" step=".25" id="hFront" placeholder="1.5"></div>
+        <div><label>Resume</label><input class="field" type="number" min="0" step=".25" id="hResume" placeholder="1.0"></div>
+      </div>
+
+      <label>Daily reflection — what clicked or needs revision?</label>
+      <textarea id="dayNotes" rows="3" placeholder="Write a short reflection..."></textarea>
+
+      <div class="toolbar" style="margin-top:14px">
+        <span class="card-meta" id="saveHint">Saved locally in this browser.</span>
+        <button class="pill-action emerald" style="width:auto;padding:11px 22px" id="saveDay">Save daily log</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CALENDAR -->
+  <section class="view" id="calendar">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">January 2027</h3>
+          <div class="card-meta">Tap any date to open its daily planner</div>
+        </div>
+        <span class="tag emerald" id="calendarProgress">0 / 31 completed</span>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: DSA TRACKER -->
+  <section class="view" id="dsa">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">DSA Problem List</h3>
+          <div class="card-meta">Track status, solution links, and revision</div>
+        </div>
+        <span class="tag emerald" id="dsaProgress">0 / 32 solved</span>
+      </div>
+      <div class="toolbar" style="margin-bottom:14px">
+        <input class="field" id="dsaSearch" placeholder="Search problems..." style="flex:1;min-width:180px">
+        <select id="dsaFilter" style="width:150px">
+          <option value="All">All statuses</option>
+          <option>Not Started</option>
+          <option>In Progress</option>
+          <option>Done</option>
+          <option>Revise</option>
+        </select>
+      </div>
+      <div id="dsaList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: REVIEW (WEEKLY + INTERVIEW) -->
+  <section class="view" id="review">
+    <div class="seg-control">
+      <button class="seg-btn active" data-subview="weekly">Weekly Review</button>
+      <button class="seg-btn" data-subview="interview">Interview Log</button>
+    </div>
+
+    <div id="sub-weekly">
+      <div id="weeklyCards"></div>
+    </div>
+
+    <div id="sub-interview" style="display:none">
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Add interview note</h3></div>
+        <div class="form-grid">
+          <div><label>Date</label><input class="field" type="date" id="ivDate"></div>
+          <div><label>Subject</label><select id="ivSubject"><option>Java</option><option>DSA</option><option>JavaScript</option><option>React</option><option>Project / Resume</option><option>HR</option></select></div>
+          <div style="grid-column:1/-1"><label>Question / topic</label><input class="field" id="ivQuestion" placeholder="e.g. Explain HashMap internally"></div>
+          <div style="grid-column:1/-1"><label>Your answer / key points</label><textarea id="ivAnswer" rows="3" placeholder="Write your answer in your own words..."></textarea></div>
+          <div><label>Confidence</label><select id="ivConfidence"><option value="1">1 — Need practice</option><option value="2">2 — Weak</option><option value="3" selected>3 — Average</option><option value="4">4 — Good</option><option value="5">5 — Confident</option></select></div>
+          <div><label>Revision date</label><input class="field" type="date" id="ivRevision"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px">
+          <button class="pill-action emerald" style="width:auto;padding:11px 22px" id="addInterview">Add interview note</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Saved interview notes</h3>
+          <span class="tag" id="ivCount">0 notes</span>
+        </div>
+        <div id="interviewList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Fixed Bottom Navigation Bar (Screenshot 2 & 3) -->
+<div class="bottom-nav-wrap">
+  <nav class="bottom-nav" id="nav">
+    <button class="nav-tab active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-tab" data-view="daily">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Planner</span>
+    </button>
+    <button class="nav-tab" data-view="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button class="nav-tab" data-view="dsa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>DSA</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-tab" data-view="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Review</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet Modal: Log Study Manually (Screenshot 1) -->
+<div class="sheet-backdrop" id="manualModal">
+  <div class="bottom-sheet">
+    <div class="sheet-head">
+      <div>
+        <h3>Log manually</h3>
+        <p id="manualSubtitle">Choose the subject you studied today</p>
+      </div>
+      <button class="close-x" id="closeManual" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-list" id="manualList"></div>
+  </div>
+</div>
+
+<!-- Google Sheets Settings Modal -->
+<div class="sheet-backdrop" id="settingsModal">
+  <div class="bottom-sheet">
+    <div class="sheet-head">
+      <div>
+        <h3>Connect Google Sheets</h3>
+        <p>Sync your January prep progress across devices</p>
+      </div>
+      <button class="close-x" id="closeSettings" aria-label="Close">✕</button>
+    </div>
+    <label>Apps Script Web App URL (ending in /exec)</label>
+    <input class="field" id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="pill-action emerald" id="connectSheets">Save & Test</button>
+      <button class="pill-action" id="disconnectSheets" style="width:auto;padding:12px 18px">Disconnect</button>
+    </div>
+    <div class="note-banner">Deploy <b>Code.gs</b> as a Google Apps Script Web App with access set to “Anyone”, then paste the deployment URL above.</div>
+    <p id="settingsMessage" class="card-meta" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- Side Drawer Menu -->
+<div class="drawer-backdrop" id="drawerModal">
+  <div class="drawer">
+    <div class="card-head" style="margin-bottom:10px">
+      <strong style="font-size:17px">January Job Prep</strong>
+      <button class="close-x" id="closeDrawer" style="width:32px;height:32px">✕</button>
+    </div>
+    <button class="drawer-item" data-jump="dashboard">🏠 Home Overview</button>
+    <button class="drawer-item" data-jump="daily">✅ Daily Planner</button>
+    <button class="drawer-item" data-jump="calendar">📅 January Calendar</button>
+    <button class="drawer-item" data-jump="dsa">💻 DSA Tracker (32)</button>
+    <button class="drawer-item" data-jump="weekly">📝 Weekly Review</button>
+    <button class="drawer-item" data-jump="interview">🎙️ Interview Log</button>
+    <div style="margin-top:auto">
+      <button class="pill-action" id="drawerSheetsBtn">⚙ Google Sheets Setup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCHEDULE = [["Java setup; variables and data types", "Array traversal", "JS: let, const, var", "Collect education details", "JDK vs JRE vs JVM"], ["Operators and conditions", "Array traversal practice", "JS data types and operators", "Noteverse features overview", "Java operators and conditions"], ["Loops: for and while", "Reverse an array", "JS conditions and loops", "Write professional summary", "Explain loops"], ["Methods and parameters", "Second-largest element", "JS functions and arrow functions", "Collect project contributions", "Methods and parameters"], ["Arrays in Java", "Remove duplicates", "JS arrays and objects", "Draft Noteverse description", "Array basics and complexity"], ["Java basics revision", "2 mixed array problems", "JS fundamentals revision", "GitHub profile cleanup", "Explain 2 DSA solutions"], ["Weekly Java recap", "Weekly DSA test", "Frontend recap", "Review resume information", "Weekly assessment"], ["Classes and objects", "Reverse a string", "String methods", "Create ATS resume structure", "Class vs object"], ["Constructors", "Palindrome string", "JS map and filter", "Add education details", "Constructors"], ["Inheritance", "Character frequency", "DOM introduction", "Add Noteverse project", "Inheritance"], ["Polymorphism", "Anagram check", "DOM manipulation", "Write project bullets", "Overloading vs overriding"], ["Encapsulation", "First non-repeating character", "Events and listeners", "Add technical skills", "Access modifiers"], ["Abstraction", "Remove duplicate characters", "Callbacks and async JS intro", "Resume draft v1", "Abstract class vs interface"], ["OOP revision", "Mixed string problems", "JS revision", "Review resume draft", "Weekly assessment"], ["Collections overview", "Linear search", "React introduction and JSX", "Resume formatting", "List vs Set vs Map"], ["ArrayList", "Binary search", "Components and props", "Noteverse screenshots", "ArrayList basics"], ["LinkedList", "First and last occurrence", "useState", "Improve project bullets", "LinkedList vs ArrayList"], ["HashSet", "Frequency counting", "React event handling", "Add live project links", "HashSet"], ["HashMap", "Two Sum using HashMap", "useEffect", "Noteverse bug fixing", "HashMap basics"], ["HashMap vs HashSet", "Duplicate elements", "useRef", "GitHub cleanup", "HashMap vs HashSet"], ["Collections revision", "Mixed DSA problems", "React Hooks revision", "Resume v2 review", "Weekly assessment"], ["Exception handling", "Linear recursion", "Context API", "Resume corrections", "What is an exception?"], ["try, catch, finally", "Factorial recursion", "Context Provider", "Noteverse documentation", "Checked vs unchecked"], ["throw and throws", "Fibonacci recursion", "React Router intro", "GitHub README", "throw vs throws"], ["Custom exceptions", "Sum of digits recursion", "BrowserRouter, Routes, Route", "Add screenshots", "Custom exceptions"], ["Collections revision", "Reverse number recursion", "useNavigate, useParams", "LinkedIn update", "Recursion base case"], ["Java coding revision", "Mixed DSA problems", "Build multi-page React app", "Resume final draft", "Explain React routing"], ["Java mock test", "DSA timed test", "React mini-project revision", "Portfolio final review", "Weekly mock interview"], ["Core Java + OOP revision", "2 mixed array/string problems", "JS + React revision", "Catch up on incomplete tasks", "30 Java/JS questions"], ["Collections + exception revision", "Timed DSA practice", "Complete React mini-project", "Final resume and GitHub check", "Project explanation practice"], ["January Java assessment", "January DSA assessment", "Frontend final assessment", "Final resume, LinkedIn, Noteverse review", "Plan February and weak areas"]];
+const DSA_PROBLEMS = [
+  "Find largest element","Find second largest element","Reverse an array","Check if array is sorted","Remove duplicates from array","Move zeroes to end","Two Sum","Maximum subarray sum",
+  "Reverse a String","Valid Palindrome","Check Anagram","Character frequency","First non-repeating character","Remove duplicate characters","Longest common prefix","Valid parentheses",
+  "Linear Search","Binary Search","First occurrence","Last occurrence","Contains Duplicate","Frequency using HashMap","Intersection of arrays","Find missing number",
+  "Factorial using recursion","Fibonacci using recursion","Sum of digits","Reverse a number","Array revision problem","String revision problem","Two Sum revision","Timed mixed problem"
+];
+const WEEKS = [
+  ["Week 1 · Jan 1–7","Technical foundation","Java setup, variables, operators, loops, methods and arrays; JavaScript basics; array DSA; collect resume details."],
+  ["Week 2 · Jan 8–14","OOP + Strings + Async JS","Four OOP pillars, string DSA, DOM, callbacks and asynchronous JavaScript; resume draft v1."],
+  ["Week 3 · Jan 15–21","Collections + React Hooks","ArrayList, LinkedList, HashSet, HashMap; searching and hashing; React components, props and Hooks."],
+  ["Week 4 · Jan 22–31","Exceptions + Recursion + React Router","Exception handling, basic recursion, Context API, React Router; finalize resume, GitHub and portfolio."]
+];
+const SUBJECT_META = {
+  Java:      { short:"Jv", color:"#facc15;color:#09090b", name:"Core Java",            time:"1 hour" },
+  DSA:       { short:"DS", color:"#ffffff;color:#09090b", name:"DSA with Java",        time:"1 hour" },
+  Frontend:  { short:"FE", color:"#27272c;color:#facc15", name:"JavaScript / React",   time:"1.5 hours" },
+  Resume:    { short:"RS", color:"#eab308;color:#09090b", name:"Resume / Project",     time:"1 hour" },
+  Interview: { short:"IV", color:"#18181b;color:#ffffff", name:"Interview / Revision", time:"30 min" }
+};
+const VIEW_TITLES = {
+  dashboard: ["Home", "January 2027 · Java + DSA + Frontend + Resume"],
+  daily:     ["Daily Planner", "Execute today's 5 blocks and log study hours"],
+  calendar:  ["Calendar", "31-day January 2027 challenge overview"],
+  dsa:       ["DSA Tracker", "32 curated problems · Arrays, Strings, Searching, Recursion"],
+  review:    ["Review & Notes", "Weekly reflections and interview preparation log"]
+};
+
+const KEY = "jan27_jobprep_v1";
+let state = { days:{}, dsa:{}, interviews:[], weekly:{}, sheetUrl:"" };
+let selectedDate = "2027-01-01";
+const $ = id => document.getElementById(id);
+const dateKey = i => `2027-01-${String(i+1).padStart(2,"0")}`;
+
+function loadLocal(){ try{ const v = JSON.parse(localStorage.getItem(KEY)||"{}"); state = {...state,...v}; }catch(e){} }
+function persist(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function dayRecord(date){
+  return state.days[date] || {
+    status:{Java:"Not Started",DSA:"Not Started",Frontend:"Not Started",Resume:"Not Started",Interview:"Not Started"},
+    hours:{}, notes:""
+  };
+}
+function weekOf(day){ return Math.min(4, Math.floor((day-1)/7)+1); }
+function completion(rec){ const vals = Object.values(rec.status||{}); return vals.filter(x=>x==="Done").length / 5; }
+function hasActivity(rec){ return Object.values(rec.status||{}).some(x=>x==="Done"||x==="Partial"); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function tasksFor(i){
+  const d = SCHEDULE[i];
+  return [
+    {key:"Java",      name:"Core Java",            time:"1 hour",   task:d[0]},
+    {key:"DSA",       name:"DSA with Java",        time:"1 hour",   task:d[1]},
+    {key:"Frontend",  name:"JavaScript / React",   time:"1.5 hours",task:d[2]},
+    {key:"Resume",    name:"Resume / Project",     time:"1 hour",   task:d[3]},
+    {key:"Interview", name:"Interview / Revision", time:"30 min",   task:d[4]}
+  ];
+}
+
+/* Navigation */
+function showView(id, sub){
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active", x.id===id));
+  document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active", x.dataset.view===id));
+  const [t, s] = VIEW_TITLES[id] || ["Home",""];
+  $("pageTitle").textContent = t;
+  $("pageSubtitle").textContent = s;
+  if(id==="dashboard") renderDashboard();
+  if(id==="daily") renderDaily();
+  if(id==="calendar") renderCalendar();
+  if(id==="dsa") renderDsa();
+  if(id==="review"){
+    if(sub) setReviewSub(sub);
+    renderWeekly();
+    renderInterviews();
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+function setReviewSub(sub){
+  document.querySelectorAll(".seg-btn").forEach(b=>b.classList.toggle("active", b.dataset.subview===sub));
+  $("sub-weekly").style.display = sub==="weekly" ? "block" : "none";
+  $("sub-interview").style.display = sub==="interview" ? "block" : "none";
+}
+document.querySelectorAll(".seg-btn").forEach(b=>b.addEventListener("click",()=>setReviewSub(b.dataset.subview)));
+
+/* Collapsibles */
+document.querySelectorAll("[data-collapse]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = $(btn.dataset.collapse);
+    target.classList.toggle("hidden");
+    btn.classList.toggle("collapsed");
+  });
+});
+
+/* Dashboard Render */
+function renderDashboard(){
+  let doneDays=0, totalHours=0, streak=0, totalBlocksDone=0;
+  for(let i=0;i<31;i++){
+    const r = dayRecord(dateKey(i));
+    const c = completion(r);
+    if(c===1) doneDays++;
+    totalBlocksDone += Math.round(c*5);
+    totalHours += Object.values(r.hours||{}).reduce((a,b)=>a+(Number(b)||0),0);
+  }
+  const solved = Object.values(state.dsa).filter(x=>x.status==="Done").length;
+  for(let i=30;i>=0;i--){
+    if(hasActivity(dayRecord(dateKey(i)))) streak++;
+    else if(streak>0) break;
+  }
+
+  $("daysDoneNum").textContent = doneDays;
+  const pct = Math.round((totalBlocksDone / (31*5))*100);
+  $("monthPct").textContent = `${pct}% of prep done`;
+  $("hoursTotal").textContent = (Math.round(totalHours*10)/10) + "h";
+  $("dsaDone").textContent = `${solved} / ${DSA_PROBLEMS.length}`;
+  $("streak").textContent = streak + (streak===1?" day":" days");
+  $("ivDashCount").textContent = state.interviews.length;
+
+  // 31-day strip
+  const activeIdx = Number(selectedDate.slice(-2)) - 1;
+  $("dayStrip").innerHTML = Array.from({length:31},(_,i)=>{
+    const dk = dateKey(i), r = dayRecord(dk), c = completion(r);
+    const cls = c===1 ? "done" : hasActivity(r) ? "partial" : "";
+    const cur = i===activeIdx ? "today" : "";
+    return `<button class="day-pip ${cls} ${cur}" data-strip-day="${dk}" title="Jan ${i+1}: ${Math.round(c*100)}%"></button>`;
+  }).join("");
+  document.querySelectorAll("[data-strip-day]").forEach(b=>b.addEventListener("click",()=>{
+    selectedDate = b.dataset.stripDay;
+    showView("daily");
+  }));
+
+  // Today block
+  const rec = dayRecord(selectedDate);
+  const doneToday = Math.round(completion(rec)*5);
+  const todayHrs = Object.values(rec.hours||{}).reduce((a,b)=>a+(Number(b)||0),0);
+  const dObj = new Date(2027, 0, activeIdx+1);
+  $("dashDate").textContent = "Selected Day";
+  $("dashDateSub").textContent = dObj.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  $("todayDoneNum").textContent = doneToday;
+  $("todayBar").style.width = (doneToday/5*100) + "%";
+  $("todayHoursLabel").textContent = (Math.round(todayHrs*10)/10) + "h logged";
+  $("todayRatioLabel").textContent = `${doneToday}/5 blocks`;
+
+  // Matrix rows
+  $("todayTasks").innerHTML = tasksFor(activeIdx).map(t=>{
+    const m = SUBJECT_META[t.key];
+    const st = rec.status[t.key] || "Not Started";
+    const hrs = rec.hours[t.key] ? rec.hours[t.key]+"h" : "0h";
+    const stLabel = st==="Done" ? "✓ Done" : st==="Partial" ? "Partial" : st==="Skipped" ? "Skip" : "—";
+    const stCls = st==="Done" ? "done" : st==="Partial" ? "partial" : "";
+    return `<div class="matrix-row" data-open-manual="${t.key}">
+      <div class="subj-badge" style="background:${m.color}">${m.short}</div>
+      <div style="min-width:0">
+        <div class="subj-name">${t.name}</div>
+        <div class="subj-task">${esc(t.task)}</div>
+      </div>
+      <div class="cell-num ${stCls}">${stLabel}</div>
+      <div class="cell-num">${hrs}</div>
+      <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-open-manual]").forEach(el=>el.addEventListener("click",()=>openManualModal()));
+
+  // This Week vertical pill bars (Screenshot 2)
+  const wIdx = weekOf(activeIdx+1) - 1;
+  const startDay = wIdx * 7;
+  const endDay = Math.min(31, startDay + 7);
+  $("weekRangeText").textContent = `${startDay+1} Jan – ${endDay} Jan`;
+  let weekDone = 0;
+  let barsHtml = "";
+  for(let d=startDay; d<startDay+7; d++){
+    if(d>=31){
+      barsHtml += `<div class="day-col" style="opacity:0.25"><div class="pill-bar"></div><span class="day-letter">-</span></div>`;
+      continue;
+    }
+    const dk = dateKey(d), r = dayRecord(dk), c = completion(r);
+    if(c===1) weekDone++;
+    const cls = c===1 ? "done" : hasActivity(r) ? "partial" : "";
+    const letter = new Date(2027,0,d+1).toLocaleDateString("en-IN",{weekday:"narrow"});
+    const isSel = d===activeIdx ? "today" : "";
+    barsHtml += `<div class="day-col" data-week-day="${dk}">
+      <div class="pill-bar ${cls}"><div class="pill-check">${c===1?"✓":"•"}</div></div>
+      <span class="day-letter ${isSel}">${letter}</span>
+    </div>`;
+  }
+  $("weekDoneNum").textContent = weekDone;
+  $("weekBars").innerHTML = barsHtml;
+  document.querySelectorAll("[data-week-day]").forEach(el=>el.addEventListener("click",()=>{
+    selectedDate = el.dataset.weekDay;
+    showView("daily");
+  }));
+
+  // 4-Week Roadmap (Leaderboard style)
+  $("weekList").innerHTML = WEEKS.map((w,i)=>{
+    let count = 0;
+    const total = i===3 ? 10 : 7;
+    for(let d=i*7; d<Math.min(31,(i+1)*7); d++) if(completion(dayRecord(dateKey(d)))===1) count++;
+    const isCur = i===wIdx;
+    return `<div class="roadmap-row ${isCur?"active-week":""}" data-jump-week="${i}" style="cursor:pointer">
+      <div class="roadmap-left">
+        <div class="wk-rank">${isCur?"W"+(i+1):"W"+(i+1)}</div>
+        <div style="min-width:0">
+          <div class="wk-title">${w[1]}</div>
+          <div class="wk-sub">${w[0]}</div>
+        </div>
+      </div>
+      <div class="wk-score">${count} / ${total} days</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-jump-week]").forEach(el=>el.addEventListener("click",()=>showView("review","weekly")));
+}
+
+/* Bottom Sheet: Log Manually (Screenshot 1) */
+function openManualModal(){
+  const idx = Number(selectedDate.slice(-2)) - 1;
+  const rec = dayRecord(selectedDate);
+  const dLabel = new Date(2027,0,idx+1).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  $("manualSubtitle").textContent = `Tap a subject to toggle Done for ${dLabel}`;
+  $("manualList").innerHTML = tasksFor(idx).map(t=>{
+    const m = SUBJECT_META[t.key];
+    const st = rec.status[t.key] || "Not Started";
+    const isDone = st==="Done";
+    return `<button class="sheet-row" data-toggle-subj="${t.key}">
+      <div class="sheet-row-left">
+        <div class="subj-badge" style="background:${m.color};width:38px;height:38px;border-radius:12px">${m.short}</div>
+        <div style="min-width:0">
+          <div class="sheet-row-title">${t.name}</div>
+          <div class="sheet-row-sub">${isDone ? "Completed · "+t.time : esc(t.task)}</div>
+        </div>
+      </div>
+      <div class="sheet-row-right">
+        <span class="extra-tag" style="color:${isDone?"#facc15":"#ffffff"}">${isDone?"DONE ✓":"MARK DONE"}</span>
+        <span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </div>
+    </button>`;
+  }).join("");
+
+  document.querySelectorAll("[data-toggle-subj]").forEach(b=>b.addEventListener("click",()=>{
+    const key = b.dataset.toggleSubj;
+    const r = dayRecord(selectedDate);
+    r.status[key] = r.status[key]==="Done" ? "Not Started" : "Done";
+    if(r.status[key]==="Done" && !r.hours[key]){
+      r.hours[key] = key==="Frontend" ? 1.5 : key==="Interview" ? 0.5 : 1;
+    }
+    state.days[selectedDate] = r;
+    persist();
+    syncWrite({type:"saveDay",date:selectedDate,record:r});
+    openManualModal();
+    renderDashboard();
+  }));
+  $("manualModal").classList.add("open");
+}
+$("openManualBtn").addEventListener("click", openManualModal);
+$("closeManual").addEventListener("click", ()=>$("manualModal").classList.remove("open"));
+$("manualModal").addEventListener("click", e=>{ if(e.target===$("manualModal")) $("manualModal").classList.remove("open"); });
+
+/* Daily Planner */
+function renderDaily(){
+  const i = Number(selectedDate.slice(-2)) - 1, rec = dayRecord(selectedDate);
+  $("datePicker").value = selectedDate;
+  $("dayWeek").textContent = `WEEK ${weekOf(i+1)} · JANUARY 2027`;
+  $("dayTitle").textContent = new Date(2027,0,i+1).toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"});
+  $("dayCompletion").textContent = Math.round(completion(rec)*100) + "% complete";
+  $("dayTasks").innerHTML = tasksFor(i).map(t=>{
+    const m = SUBJECT_META[t.key];
+    return `<div class="task-item">
+      <div class="task-item-left">
+        <div class="subj-badge" style="background:${m.color}">${m.short}</div>
+        <div style="min-width:0">
+          <h4>${t.name} <span style="color:var(--muted);font-weight:400">· ${t.time}</span></h4>
+          <p>${esc(t.task)}</p>
+        </div>
+      </div>
+      <select data-status="${t.key}">
+        <option ${rec.status[t.key]==="Not Started"?"selected":""}>Not Started</option>
+        <option ${rec.status[t.key]==="Partial"?"selected":""}>Partial</option>
+        <option ${rec.status[t.key]==="Done"?"selected":""}>Done</option>
+        <option ${rec.status[t.key]==="Skipped"?"selected":""}>Skipped</option>
+      </select>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-status]").forEach(el=>el.addEventListener("change",()=>{
+    const r = dayRecord(selectedDate);
+    r.status[el.dataset.status] = el.value;
+    state.days[selectedDate] = r;
+    persist();
+    $("dayCompletion").textContent = Math.round(completion(r)*100) + "% complete";
+    renderDashboard();
+  }));
+  $("hJava").value = rec.hours.Java ?? "";
+  $("hDsa").value = rec.hours.DSA ?? "";
+  $("hFront").value = rec.hours.Frontend ?? "";
+  $("hResume").value = rec.hours.Resume ?? "";
+  $("dayNotes").value = rec.notes || "";
+}
+$("datePicker").addEventListener("change",e=>{ if(e.target.value){ selectedDate = e.target.value; renderDaily(); } });
+$("saveDay").addEventListener("click", async()=>{
+  const r = dayRecord(selectedDate);
+  r.hours = {
+    Java: Number($("hJava").value)||0,
+    DSA: Number($("hDsa").value)||0,
+    Frontend: Number($("hFront").value)||0,
+    Resume: Number($("hResume").value)||0
+  };
+  r.notes = $("dayNotes").value;
+  state.days[selectedDate] = r;
+  persist();
+  renderDaily();
+  renderDashboard();
+  $("saveHint").textContent = "Saved locally. Syncing…";
+  await syncWrite({type:"saveDay",date:selectedDate,record:r});
+  $("saveHint").textContent = state.sheetUrl ? "Saved locally & sent to Google Sheets." : "Saved locally in this browser.";
+});
+
+/* Calendar */
+function renderCalendar(){
+  const g = $("calendarGrid");
+  g.innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="cal-wk">${x}</div>`).join("");
+  const offset = new Date(2027,0,1).getDay();
+  for(let i=0;i<offset;i++) g.innerHTML += `<div></div>`;
+  for(let i=0;i<31;i++){
+    const date = dateKey(i), r = dayRecord(date), pct = Math.round(completion(r)*100);
+    const cls = pct===100 ? "done" : pct>0 ? "partial" : "";
+    g.innerHTML += `<button class="cal-cell ${cls} ${date===selectedDate?"selected":""}" data-day="${date}">
+      <span class="dnum">${i+1}</span>
+      <small>${pct===100?"✓ Done":pct?pct+"%":"—"}</small>
+    </button>`;
+  }
+  document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{
+    selectedDate = b.dataset.day;
+    showView("daily");
+  }));
+  const done = Array.from({length:31},(_,i)=>i).filter(i=>completion(dayRecord(dateKey(i)))===1).length;
+  $("calendarProgress").textContent = `${done} / 31 completed`;
+}
+$("openCalendarQuick").addEventListener("click",()=>showView("calendar"));
+
+/* DSA Tracker */
+function renderDsa(){
+  const q = $("dsaSearch").value.toLowerCase(), filter = $("dsaFilter").value;
+  let solved = 0;
+  DSA_PROBLEMS.forEach((p,i)=>{ if((state.dsa[i]||{}).status==="Done") solved++; });
+  $("dsaProgress").textContent = `${solved} / ${DSA_PROBLEMS.length} solved`;
+  $("dsaList").innerHTML = DSA_PROBLEMS.map((p,i)=>{
+    const r = state.dsa[i] || {status:"Not Started",link:"",notes:""};
+    return {...r,p,i};
+  }).filter(x=>x.p.toLowerCase().includes(q) && (filter==="All"||x.status===filter)).map(x=>`
+    <div class="dsa-item">
+      <div class="dsa-top">
+        <strong>${x.i+1}. ${esc(x.p)}</strong>
+        <select data-dsa-status="${x.i}">
+          <option ${x.status==="Not Started"?"selected":""}>Not Started</option>
+          <option ${x.status==="In Progress"?"selected":""}>In Progress</option>
+          <option ${x.status==="Done"?"selected":""}>Done</option>
+          <option ${x.status==="Revise"?"selected":""}>Revise</option>
+        </select>
+      </div>
+      <input class="field" style="padding:8px 11px;font-size:12px" data-dsa-link="${x.i}" placeholder="Solution URL (GitHub / LeetCode)" value="${esc(x.link||"")}">
+    </div>`).join("") || `<div class="empty">No matching problems.</div>`;
+
+  document.querySelectorAll("[data-dsa-status]").forEach(el=>el.addEventListener("change",()=>{
+    const i = el.dataset.dsaStatus;
+    state.dsa[i] = {...(state.dsa[i]||{}), status:el.value};
+    persist(); renderDsa(); renderDashboard();
+    syncWrite({type:"saveDsa",index:Number(i),record:state.dsa[i]});
+  }));
+  document.querySelectorAll("[data-dsa-link]").forEach(el=>el.addEventListener("change",()=>{
+    const i = el.dataset.dsaLink;
+    state.dsa[i] = {...(state.dsa[i]||{}), link:el.value};
+    persist();
+    syncWrite({type:"saveDsa",index:Number(i),record:state.dsa[i]});
+  }));
+}
+$("dsaSearch").addEventListener("input", renderDsa);
+$("dsaFilter").addEventListener("change", renderDsa);
+
+/* Weekly Review */
+function renderWeekly(){
+  $("weeklyCards").innerHTML = WEEKS.map((w,i)=>{
+    const r = state.weekly[i] || {};
+    return `<div class="card">
+      <div class="card-head">
+        <div><div class="card-meta">${w[0]}</div><h3 class="card-title">${w[1]}</h3></div>
+        <span class="tag">${w[2].split(";")[0]}</span>
+      </div>
+      <p class="card-meta" style="margin-top:0">${w[2]}</p>
+      <div class="form-grid">
+        <div><label>What did you complete?</label><textarea rows="2" data-week="done" data-index="${i}" placeholder="Your wins...">${esc(r.done||"")}</textarea></div>
+        <div><label>Topics to revise</label><textarea rows="2" data-week="revise" data-index="${i}" placeholder="Weak areas...">${esc(r.revise||"")}</textarea></div>
+        <div><label>DSA problems solved</label><input class="field" type="number" min="0" data-week="dsa" data-index="${i}" value="${r.dsa??""}" placeholder="Count"></div>
+        <div><label>Next week's priority</label><input class="field" data-week="next" data-index="${i}" value="${esc(r.next||"")}" placeholder="Main priority"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px">
+        <button class="pill-action emerald" style="width:auto;padding:10px 20px" data-save-week="${i}">Save review</button>
+      </div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-save-week]").forEach(b=>b.addEventListener("click",()=>{
+    const i = b.dataset.saveWeek, r = {};
+    document.querySelectorAll(`[data-index="${i}"]`).forEach(el=>r[el.dataset.week]=el.value);
+    state.weekly[i] = r;
+    persist();
+    syncWrite({type:"saveWeekly",index:Number(i),record:r});
+    b.textContent = "Saved ✓";
+    setTimeout(()=>b.textContent="Save review",1200);
+  }));
+}
+
+/* Interview Log */
+$("addInterview").addEventListener("click",()=>{
+  const q = $("ivQuestion").value.trim();
+  if(!q){ alert("Please enter a question or topic."); return; }
+  const r = {
+    id:Date.now(), date:$("ivDate").value||selectedDate, subject:$("ivSubject").value,
+    question:q, answer:$("ivAnswer").value, confidence:Number($("ivConfidence").value),
+    revision:$("ivRevision").value
+  };
+  state.interviews.unshift(r);
+  persist();
+  syncWrite({type:"saveInterview",record:r});
+  $("ivQuestion").value = ""; $("ivAnswer").value = "";
+  renderInterviews();
+  renderDashboard();
+});
+function renderInterviews(){
+  $("ivCount").textContent = state.interviews.length + " notes";
+  $("interviewList").innerHTML = state.interviews.map((x,i)=>`
+    <div class="task-item" style="align-items:flex-start">
+      <div style="min-width:0;flex:1">
+        <h4>${esc(x.question)}</h4>
+        <p>${esc(x.date)} · ${esc(x.subject)} · Confidence ${x.confidence}/5</p>
+        <p style="margin-top:6px;color:var(--text)">${esc(x.answer||"No answer notes added")}</p>
+        <p style="margin-top:4px">Revise: ${esc(x.revision||"Not scheduled")}</p>
+      </div>
+      <button class="close-x" style="width:32px;height:32px;font-size:13px" data-delete-iv="${i}" title="Delete">✕</button>
+    </div>`).join("") || `<div class="empty">No interview notes yet. Add your first question above.</div>`;
+  document.querySelectorAll("[data-delete-iv]").forEach(b=>b.addEventListener("click",()=>{
+    state.interviews.splice(Number(b.dataset.deleteIv),1);
+    persist(); renderInterviews(); renderDashboard();
+  }));
+}
+
+/* Settings & Drawer */
+function openSettings(){ $("settingsModal").classList.add("open"); $("sheetUrl").value = state.sheetUrl||""; }
+$("settingsBtn").addEventListener("click", openSettings);
+$("syncChip").addEventListener("click", openSettings);
+$("closeSettings").addEventListener("click", ()=>$("settingsModal").classList.remove("open"));
+$("settingsModal").addEventListener("click", e=>{ if(e.target===$("settingsModal")) $("settingsModal").classList.remove("open"); });
+
+$("menuBtn").addEventListener("click", ()=>$("drawerModal").classList.add("open"));
+$("closeDrawer").addEventListener("click", ()=>$("drawerModal").classList.remove("open"));
+$("drawerModal").addEventListener("click", e=>{ if(e.target===$("drawerModal")) $("drawerModal").classList.remove("open"); });
+$("drawerSheetsBtn").addEventListener("click", ()=>{ $("drawerModal").classList.remove("open"); openSettings(); });
+document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{
+  const j = b.dataset.jump;
+  $("drawerModal").classList.remove("open");
+  if(j==="weekly") showView("review","weekly");
+  else if(j==="interview") showView("review","interview");
+  else showView(j);
+}));
+
+/* Google Sheets Sync */
+$("disconnectSheets").addEventListener("click",()=>{
+  state.sheetUrl = ""; persist(); updateSync();
+  $("settingsMessage").textContent = "Disconnected. Your browser data is unchanged.";
+});
+$("connectSheets").addEventListener("click", async()=>{
+  const url = $("sheetUrl").value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)){
+    $("settingsMessage").textContent = "Please paste a valid Apps Script Web App URL ending in /exec.";
+    return;
+  }
+  state.sheetUrl = url; persist();
+  $("settingsMessage").textContent = "Testing connection…";
+  try{
+    const data = await syncRead();
+    if(data){ mergeCloud(data); persist(); $("settingsMessage").textContent = "Connected. Google Sheets data loaded."; renderAll(); }
+    else{ $("settingsMessage").textContent = "URL saved. Could not read data yet; check deployment access."; }
+  }catch(e){ $("settingsMessage").textContent = "Could not connect: " + e.message; }
+  updateSync();
+});
+function updateSync(){
+  const ok = !!state.sheetUrl;
+  $("syncStatus").textContent = ok ? "Sheets synced" : "Local only";
+  $("syncChip").classList.toggle("connected", ok);
+  $("notifDot").classList.toggle("connected", ok);
+}
+function jsonp(url){
+  return new Promise((resolve,reject)=>{
+    const cb = "jp_cb_" + Math.random().toString(36).slice(2);
+    const timer = setTimeout(()=>{ cleanup(); reject(new Error("Connection timed out")); }, 12000);
+    function cleanup(){ clearTimeout(timer); delete window[cb]; script.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    const script = document.createElement("script");
+    script.src = url + (url.includes("?")?"&":"?") + "callback=" + cb;
+    script.onerror = () => { cleanup(); reject(new Error("Could not load Apps Script response")); };
+    document.body.appendChild(script);
+  });
+}
+async function syncRead(){ if(!state.sheetUrl) return null; return await jsonp(state.sheetUrl+"?action=load&t="+Date.now()); }
+async function syncWrite(payload){
+  if(!state.sheetUrl) return;
+  try{ await fetch(state.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}); }
+  catch(e){ console.warn("Sheets sync could not be sent", e); }
+}
+function mergeCloud(data){
+  if(data.days) state.days = {...state.days,...data.days};
+  if(data.dsa) state.dsa = {...state.dsa,...data.dsa};
+  if(data.weekly) state.weekly = {...state.weekly,...data.weekly};
+  if(data.interviews) state.interviews = data.interviews;
+}
+function renderAll(){ renderDashboard(); renderDaily(); renderCalendar(); renderDsa(); renderWeekly(); renderInterviews(); updateSync(); }
+
+loadLocal();
+if(new Date().getFullYear()===2027 && new Date().getMonth()===0) selectedDate = dateKey(new Date().getDate()-1);
+$("datePicker").value = selectedDate;
+$("ivDate").value = selectedDate;
+renderAll();
+
+/* Lock zoom (pinch, double-tap, iOS gesture, Ctrl+wheel) */
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener("gesturechange", e => e.preventDefault());
+document.addEventListener("touchmove", e => { if(e.touches.length > 1) e.preventDefault(); }, {passive:false});
+document.addEventListener("wheel", e => { if(e.ctrlKey) e.preventDefault(); }, {passive:false});
+</script>
+</body>
+</html>

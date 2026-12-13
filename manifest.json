@@ -1,0 +1,19 @@
+{
+  "name": "January 2027 Job Prep",
+  "short_name": "Job Prep",
+  "description": "31-day study tracker for Java, DSA, Frontend, and Resume prep.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
